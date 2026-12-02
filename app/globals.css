@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist), 'Geist', system-ui, sans-serif;
+  --font-pixel: var(--font-pixelify), 'Pixelify Sans', monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0e1a3a;
+  --foreground: #f2f6ff;
+  --card: #13245a;
+  --card-foreground: #f2f6ff;
+  --popover: #13245a;
+  --popover-foreground: #f2f6ff;
+  --primary: #2f8cff;
+  --primary-foreground: #ffffff;
+  --secondary: #1b3170;
+  --secondary-foreground: #f2f6ff;
+  --muted: #1b3170;
+  --muted-foreground: #a9bbe6;
+  --accent: #ffd23f;
+  --accent-foreground: #1d1830;
+  --destructive: #ff5f5f;
+  --border: #2c4a9e;
+  --input: #2c4a9e;
+  --ring: #ffd23f;
+  --ink: #1d1830;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@utility pixel-panel {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    inset 0 2px 0 0 #3a63c9,
+    inset 0 -3px 0 0 #0b1638,
+    0 4px 0 2px rgb(29 24 48 / 0.55);
+}
+
+@keyframes bug-radar {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9, 2.6);
+    opacity: 0;
+  }
+}
+
+@utility bug-radar-ring {
+  border: 2px solid var(--destructive);
+  box-shadow: 0 0 12px 2px var(--destructive);
+  animation: bug-radar 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@utility pixel-button {
+  box-shadow:
+    0 0 0 2px var(--ink),
+    inset 0 -2px 0 0 rgb(0 0 0 / 0.28),
+    inset 0 2px 0 0 rgb(255 255 255 / 0.18);
+}
